@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cyvkvo6gluata"]
+
+[ext_resource type="Script" uid="uid://b7b3qujc2ourj" path="res://scenes/field.gd" id="1_6pmjc"]
+[ext_resource type="PackedScene" uid="uid://cx8p5pytsvfmd" path="res://scenes/field_square.tscn" id="2_ttalb"]
+
+[node name="Field" type="GridContainer" unique_id=2066860605]
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+script = ExtResource("1_6pmjc")
+button_scene = ExtResource("2_ttalb")
+
+[node name="Timer" type="Timer" parent="." unique_id=1986454134]
+wait_time = 0.1
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

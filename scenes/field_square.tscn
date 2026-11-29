@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cx8p5pytsvfmd"]
+
+[ext_resource type="Script" uid="uid://c4a5tp3ktaluv" path="res://scenes/field_square.gd" id="1_m4cla"]
+[ext_resource type="Texture2D" uid="uid://3a6v2wx3vwac" path="res://assets/button/plain.png" id="2_r0yog"]
+[ext_resource type="Texture2D" uid="uid://dyv5wt0j72ic1" path="res://assets/button/pressed.png" id="3_jhcex"]
+[ext_resource type="Texture2D" uid="uid://cnv71tsu6exox" path="res://assets/button/flag.png" id="4_en0wc"]
+[ext_resource type="Texture2D" uid="uid://duo4hn6quyegp" path="res://assets/button/flag-pressed.png" id="5_pnbhn"]
+[ext_resource type="Texture2D" uid="uid://brojjkiaddy0p" path="res://assets/button/bomb.png" id="6_3vexu"]
+[ext_resource type="Texture2D" uid="uid://d154jpnu6onw8" path="res://assets/button/0.png" id="7_1aha5"]
+[ext_resource type="Texture2D" uid="uid://bgfra0jxtt5y5" path="res://assets/button/bomb-fail.png" id="7_jhcex"]
+[ext_resource type="Texture2D" uid="uid://jnvka6vy5hfo" path="res://assets/button/1.png" id="8_qkmax"]
+[ext_resource type="Texture2D" uid="uid://clm1r2q1vhei8" path="res://assets/button/2.png" id="9_tycta"]
+[ext_resource type="Texture2D" uid="uid://egqtxjb6ag4p" path="res://assets/button/3.png" id="10_435bf"]
+[ext_resource type="Texture2D" uid="uid://br1783c6ltn10" path="res://assets/button/4.png" id="11_5hxux"]
+[ext_resource type="Texture2D" uid="uid://kewxldi5j3t3" path="res://assets/button/5.png" id="12_mhyav"]
+[ext_resource type="Texture2D" uid="uid://c3x22txjbyir" path="res://assets/button/6.png" id="13_fys7m"]
+[ext_resource type="Texture2D" uid="uid://cyfxujis6o4qk" path="res://assets/button/7.png" id="14_yfbnc"]
+[ext_resource type="Texture2D" uid="uid://beeuwep8wl1jp" path="res://assets/button/8.png" id="15_d4joj"]
+
+[node name="FieldSquare" type="TextureButton" unique_id=524834072]
+z_index = 1
+offset_right = 16.0
+offset_bottom = 16.0
+button_mask = 3
+script = ExtResource("1_m4cla")
+image_plain = ExtResource("2_r0yog")
+image_pressed = ExtResource("3_jhcex")
+image_flag = ExtResource("4_en0wc")
+image_flag_pressed = ExtResource("5_pnbhn")
+image_bomb = ExtResource("6_3vexu")
+image_bomb_fail = ExtResource("7_jhcex")
+image_clear = Dictionary[int, Texture2D]({
+0: ExtResource("7_1aha5"),
+1: ExtResource("8_qkmax"),
+2: ExtResource("9_tycta"),
+3: ExtResource("10_435bf"),
+4: ExtResource("11_5hxux"),
+5: ExtResource("12_mhyav"),
+6: ExtResource("13_fys7m"),
+7: ExtResource("14_yfbnc"),
+8: ExtResource("15_d4joj")
+})

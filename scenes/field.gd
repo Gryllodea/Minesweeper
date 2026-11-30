@@ -5,6 +5,8 @@ extends GridContainer
 
 @onready var timer: Timer = $Timer
 
+const SQUARES: String = "squares"
+
 var field_size: Vector2i
 var squares_to_open: Array[Vector2i] = []
 var empty_squares: int = 0
@@ -43,6 +45,7 @@ func populate_field(new_field_size: Vector2i, n: int) -> void:
 			total -= 1
 			square.revealed.connect(_on_square_revealed)
 			add_child(square)
+			square.add_to_group(SQUARES)
 	
 	for i in field_size.x:
 		for j in field_size.y:
@@ -58,8 +61,7 @@ func populate_field(new_field_size: Vector2i, n: int) -> void:
 func clear_field() -> void:
 	end_cascade_reveal()
 	
-	var squares: Array[Node] = get_children()
-	squares.pop_front()
+	var squares: Array[Node] = get_tree().get_nodes_in_group(SQUARES)
 	
 	for square in squares:
 		remove_child(square)
@@ -68,7 +70,7 @@ func clear_field() -> void:
 	set_field_size(Vector2i(0, 0))
 
 func get_square(pos: Vector2i) -> FieldSquare:
-	return get_children()[pos.x * field_size.y + pos.y + 1]
+	return get_tree().get_nodes_in_group(SQUARES)[pos.x * field_size.y + pos.y]
 
 func get_neighbors(pos: Vector2i) -> Array[Vector2i]:
 	var neighbors: Array[Vector2i] = []
@@ -119,8 +121,7 @@ func win() -> void:
 func lose() -> void:
 	set_mouse_behavior_recursive(MouseBehaviorRecursive.MOUSE_BEHAVIOR_DISABLED)
 	
-	var squares: Array[Node] = get_children()
-	squares.pop_front()
+	var squares: Array[Node] = get_tree().get_nodes_in_group(SQUARES)
 	for square in squares:
 		if square.get_bomb():
 			square.disable()

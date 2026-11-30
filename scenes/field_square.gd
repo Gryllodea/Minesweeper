@@ -34,9 +34,10 @@ func _gui_input(event: InputEvent) -> void:
 func process_left_click() -> void:
 	if flagged:
 		return
-	reveal()
+	
 	if get_bomb():
 		set_texture_disabled(image_bomb_fail)
+	reveal()
 
 func process_right_click() -> void:
 	if flagged:
@@ -45,12 +46,14 @@ func process_right_click() -> void:
 		flag()
 
 func reveal() -> void:
-	if bomb:
-		set_texture_disabled(image_bomb)
-	else:
-		set_texture_disabled(image_clear[neighboring_bombs])
+	if disabled:
+		return
+	
 	disabled = true
 	revealed.emit(pos)
+
+func disable() -> void:
+	disabled = true
 
 func unflag() -> void:
 	flagged = false
@@ -67,3 +70,13 @@ func set_bomb(value: bool) -> void:
 
 func get_bomb() -> bool:
 	return bomb
+
+func set_neighboring_bombs(value: int) -> void:
+	neighboring_bombs = value
+	if bomb:
+		set_texture_disabled(image_bomb)
+	else:
+		set_texture_disabled(image_clear[neighboring_bombs])
+
+func get_neighboring_bombs() -> int:
+	return neighboring_bombs

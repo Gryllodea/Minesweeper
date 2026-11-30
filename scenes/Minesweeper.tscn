@@ -8,7 +8,6 @@ script = ExtResource("1_121h5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1158103122]
 anchor_mode = 0
-zoom = Vector2(5, 5)
 
 [node name="Field" parent="." unique_id=2066860605 instance=ExtResource("1_rj5p5")]
 metadata/_edit_use_anchors_ = true

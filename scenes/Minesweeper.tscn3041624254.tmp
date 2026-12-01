@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://doq0v6emge4lm"]
+
+[ext_resource type="Script" uid="uid://dksc42tc038d6" path="res://scenes/minesweeper.gd" id="1_121h5"]
+[ext_resource type="PackedScene" uid="uid://cyvkvo6gluata" path="res://scenes/field.tscn" id="1_rj5p5"]
+
+[node name="Game" type="Node2D" unique_id=1805608487 node_paths=PackedStringArray("field", "frame")]
+script = ExtResource("1_121h5")
+field = NodePath("MainFrame/Field")
+frame = NodePath("MainFrame")
+
+[node name="MainFrame" type="PanelContainer" parent="." unique_id=925108140]
+offset_right = 20.0
+offset_bottom = 20.0
+
+[node name="Camera2D" type="Camera2D" parent="MainFrame" unique_id=1158103122]
+anchor_mode = 0
+
+[node name="Field" parent="MainFrame" unique_id=2066860605 instance=ExtResource("1_rj5p5")]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[connection signal="finished" from="MainFrame/Field" to="." method="_on_field_finished"]

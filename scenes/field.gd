@@ -2,8 +2,7 @@ class_name Field
 extends GridContainer
 
 @export var button_scene: PackedScene
-
-@onready var timer: Timer = $Timer
+@export var timer: Timer
 
 const SQUARES: String = "squares"
 
@@ -116,6 +115,7 @@ func _on_square_revealed(pos: Vector2i) -> void:
 		start_cascade_reveal()
 
 func win() -> void:
+	set_mouse_behavior_recursive(MouseBehaviorRecursive.MOUSE_BEHAVIOR_DISABLED)
 	finished.emit(GameResult.WIN)
 
 func lose() -> void:

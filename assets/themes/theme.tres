@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://dou7l6tifxfnq"]
+
+[ext_resource type="StyleBox" uid="uid://cunjrouiqj0gc" path="res://assets/themes/style_box_texture.tres" id="1_7egdk"]
+
+[resource]
+GridContainer/constants/h_separation = 0
+GridContainer/constants/v_separation = 0
+PanelContainer/styles/panel = ExtResource("1_7egdk")

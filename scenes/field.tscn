@@ -3,11 +3,12 @@
 [ext_resource type="Script" uid="uid://b7b3qujc2ourj" path="res://scenes/field.gd" id="1_6pmjc"]
 [ext_resource type="PackedScene" uid="uid://cx8p5pytsvfmd" path="res://scenes/field_square.tscn" id="2_ttalb"]
 
-[node name="Field" type="GridContainer" unique_id=2066860605]
+[node name="Field" type="GridContainer" unique_id=2066860605 node_paths=PackedStringArray("timer")]
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 script = ExtResource("1_6pmjc")
 button_scene = ExtResource("2_ttalb")
+timer = NodePath("Timer")
 
 [node name="Timer" type="Timer" parent="." unique_id=1986454134]
 wait_time = 0.05

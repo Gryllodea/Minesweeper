@@ -18,17 +18,17 @@ config/features=PackedStringArray("4.7", "Mobile")
 
 [display]
 
-window/size/viewport_width=320
-window/size/viewport_height=160
-window/size/window_width_override=1600
-window/size/window_height_override=800
-window/stretch/mode="viewport"
-window/stretch/scale_mode="integer"
+window/size/viewport_width=400
+window/size/viewport_height=400
 
 [editor]
 
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
+
+[gui]
+
+theme/custom="uid://dou7l6tifxfnq"
 
 [input]
 

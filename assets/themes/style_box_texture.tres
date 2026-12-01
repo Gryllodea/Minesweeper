@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://cunjrouiqj0gc"]
+
+[ext_resource type="Texture2D" uid="uid://6in7wdtkbg17" path="res://assets/themes/frame.png" id="1_s71nu"]
+
+[resource]
+texture = ExtResource("1_s71nu")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0

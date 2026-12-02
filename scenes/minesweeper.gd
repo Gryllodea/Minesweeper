@@ -15,10 +15,6 @@ func _ready() -> void:
 
 func start() -> void:
 	field.populate_field(Vector2i(x, y), bombs)
-	var new_size: Vector2i = Vector2i((y * 16 + 20) * camera.zoom.x, \
-		(x * 16 + 20) * camera.zoom.y)
-	get_window().set_content_scale_size(new_size)
-	get_window().size = new_size
 	var tmp := x
 	x = y
 	y = tmp
@@ -29,6 +25,10 @@ func _on_field_finished(result: Field.GameResult) -> void:
 	else:
 		print("F")
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("restart"):
-		start()
+func _on_main_frame_resized() -> void:
+	get_window().set_content_scale_size(frame.size)
+	get_window().size = Vector2i(int(frame.size.x * camera.zoom.x), \
+		int(frame.size.y * camera.zoom.y))
+
+func _on_smiley_pressed() -> void:
+	start()

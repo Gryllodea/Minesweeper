@@ -2,23 +2,58 @@
 
 [ext_resource type="Script" uid="uid://dksc42tc038d6" path="res://scenes/minesweeper.gd" id="1_121h5"]
 [ext_resource type="PackedScene" uid="uid://cyvkvo6gluata" path="res://scenes/field.tscn" id="1_rj5p5"]
+[ext_resource type="Texture2D" uid="uid://dhif7iu22k35y" path="res://assets/smile_button/smile_button_default.png" id="2_4pbhk"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_dxr5g"]
+action = &"restart"
+
+[sub_resource type="Shortcut" id="Shortcut_xadyu"]
+events = [SubResource("InputEventAction_dxr5g")]
 
 [node name="Game" type="Node2D" unique_id=1805608487 node_paths=PackedStringArray("camera", "frame", "field")]
 script = ExtResource("1_121h5")
 camera = NodePath("Camera2D")
 frame = NodePath("MainFrame")
-field = NodePath("MainFrame/Field")
+field = NodePath("MainFrame/VSplitContainer/Field")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1158103122]
 anchor_mode = 0
 zoom = Vector2(2, 2)
 
 [node name="MainFrame" type="PanelContainer" parent="." unique_id=925108140]
-offset_right = 20.0
-offset_bottom = 20.0
+offset_right = 148.0
+offset_bottom = 64.0
 
-[node name="Field" parent="MainFrame" unique_id=2066860605 instance=ExtResource("1_rj5p5")]
+[node name="VSplitContainer" type="VSplitContainer" parent="MainFrame" unique_id=522519093]
+layout_mode = 2
+dragging_enabled = false
+dragger_visibility = 1
+
+[node name="Control" type="Control" parent="MainFrame/VSplitContainer" unique_id=1645897415]
+custom_minimum_size = Vector2(128, 32)
+layout_mode = 2
+
+[node name="Smiley" type="TextureButton" parent="MainFrame/VSplitContainer/Control" unique_id=1919539348]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+shortcut = SubResource("Shortcut_xadyu")
+shortcut_in_tooltip = false
+texture_normal = ExtResource("2_4pbhk")
+
+[node name="Field" parent="MainFrame/VSplitContainer" unique_id=2066860605 instance=ExtResource("1_rj5p5")]
 layout_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[connection signal="finished" from="MainFrame/Field" to="." method="_on_field_finished"]
+[connection signal="resized" from="MainFrame" to="." method="_on_main_frame_resized"]
+[connection signal="pressed" from="MainFrame/VSplitContainer/Control/Smiley" to="." method="_on_smiley_pressed"]
+[connection signal="finished" from="MainFrame/VSplitContainer/Field" to="." method="_on_field_finished"]

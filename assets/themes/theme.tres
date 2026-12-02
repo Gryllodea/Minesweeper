@@ -1,8 +1,10 @@
 [gd_resource type="Theme" format=3 uid="uid://dou7l6tifxfnq"]
 
 [ext_resource type="StyleBox" uid="uid://cunjrouiqj0gc" path="res://assets/themes/style_box_texture.tres" id="1_7egdk"]
+[ext_resource type="StyleBox" uid="uid://trch0kb04abc" path="res://assets/themes/style_box_divider.tres" id="2_p0u25"]
 
 [resource]
 GridContainer/constants/h_separation = 0
 GridContainer/constants/v_separation = 0
 PanelContainer/styles/panel = ExtResource("1_7egdk")
+VSplitContainer/styles/split_bar_background = ExtResource("2_p0u25")

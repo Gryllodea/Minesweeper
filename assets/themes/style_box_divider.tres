@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://trch0kb04abc"]
+
+[ext_resource type="Texture2D" uid="uid://dvj5ibwalgr7d" path="res://assets/themes/divider.png" id="1_lnafn"]
+
+[resource]
+texture = ExtResource("1_lnafn")
+texture_margin_left = 2.0
+texture_margin_right = 2.0
+expand_margin_left = 2.0
+expand_margin_right = 2.0

@@ -18,8 +18,8 @@ config/features=PackedStringArray("4.7", "Mobile")
 
 [display]
 
-window/size/viewport_width=400
-window/size/viewport_height=400
+window/size/viewport_width=800
+window/size/viewport_height=800
 
 [editor]
 

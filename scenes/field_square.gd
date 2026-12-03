@@ -24,7 +24,7 @@ func _ready() -> void:
 	set_texture_normal(image_plain)
 	set_texture_pressed(image_pressed)
 
-func _input(event: InputEvent) -> void:
+func _gui_input(event: InputEvent) -> void:
 	if not disabled and event is InputEventMouseButton \
 		and not event.pressed and is_hovered():
 		match event.get_button_index():

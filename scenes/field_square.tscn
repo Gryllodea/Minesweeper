@@ -21,6 +21,7 @@
 z_index = 1
 offset_right = 16.0
 offset_bottom = 16.0
+mouse_filter = 1
 button_mask = 3
 script = ExtResource("1_m4cla")
 image_plain = ExtResource("2_r0yog")

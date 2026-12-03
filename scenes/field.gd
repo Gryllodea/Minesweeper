@@ -114,6 +114,9 @@ func _on_square_revealed(pos: Vector2i) -> void:
 	if square.get_neighboring_bombs() > 0:
 		return
 	
+	# as a workaround because we block _gui_input
+	# before one can release the mouse button
+	released.emit()
 	squares_to_open.append_array(get_neighbors(pos).filter( \
 	func(elem) -> bool: return not get_square(elem).get_bomb() \
 	))
@@ -155,7 +158,7 @@ func _on_timer_timeout() -> void:
 	for pos in squares:
 		get_square(pos).reveal()
 
-func _input(event: InputEvent) -> void:
+func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton \
 		and event.get_button_index() == MOUSE_BUTTON_LEFT:
 		if event.pressed:

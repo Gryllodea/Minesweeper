@@ -3,18 +3,18 @@
 [ext_resource type="Script" uid="uid://dksc42tc038d6" path="res://scenes/minesweeper.gd" id="1_121h5"]
 [ext_resource type="PackedScene" uid="uid://cyvkvo6gluata" path="res://scenes/field.tscn" id="1_rj5p5"]
 [ext_resource type="Texture2D" uid="uid://dhif7iu22k35y" path="res://assets/smile_button/smile_button_default.png" id="2_4pbhk"]
+[ext_resource type="PackedScene" uid="uid://cpc02rn8fq7rk" path="res://scenes/smiley.tscn" id="2_wnu0n"]
+[ext_resource type="Texture2D" uid="uid://dxoay3rnbn2v5" path="res://assets/smile_button/smile_button_pressed.png" id="4_sjwe0"]
+[ext_resource type="Texture2D" uid="uid://crc6kp4evso7m" path="res://assets/smile_button/smile_button_pog.png" id="5_mgx8f"]
+[ext_resource type="Texture2D" uid="uid://cyygvk2vr7x3k" path="res://assets/smile_button/smile_button_win.png" id="6_h3trk"]
+[ext_resource type="Texture2D" uid="uid://uwqby1jmymvy" path="res://assets/smile_button/smile_button_lose.png" id="7_ybahl"]
 
-[sub_resource type="InputEventAction" id="InputEventAction_dxr5g"]
-action = &"restart"
-
-[sub_resource type="Shortcut" id="Shortcut_xadyu"]
-events = [SubResource("InputEventAction_dxr5g")]
-
-[node name="Game" type="Node2D" unique_id=1805608487 node_paths=PackedStringArray("camera", "frame", "field")]
+[node name="Game" type="Node2D" unique_id=1805608487 node_paths=PackedStringArray("camera", "frame", "field", "smiley")]
 script = ExtResource("1_121h5")
 camera = NodePath("Camera2D")
 frame = NodePath("MainFrame")
 field = NodePath("MainFrame/VSplitContainer/Field")
+smiley = NodePath("MainFrame/VSplitContainer/Control/Smiley")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1158103122]
 anchor_mode = 0
@@ -33,22 +33,24 @@ dragger_visibility = 1
 custom_minimum_size = Vector2(128, 32)
 layout_mode = 2
 
-[node name="Smiley" type="TextureButton" parent="MainFrame/VSplitContainer/Control" unique_id=1919539348]
+[node name="Smiley" parent="MainFrame/VSplitContainer/Control" unique_id=726383730 instance=ExtResource("2_wnu0n")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -12.0
-offset_top = -12.0
-offset_right = 12.0
-offset_bottom = 12.0
+offset_left = -13.0
+offset_top = -13.0
+offset_right = 13.0
+offset_bottom = 13.0
 grow_horizontal = 2
 grow_vertical = 2
-shortcut = SubResource("Shortcut_xadyu")
-shortcut_in_tooltip = false
-texture_normal = ExtResource("2_4pbhk")
+smiley_default = ExtResource("2_4pbhk")
+smiley_pressed = ExtResource("4_sjwe0")
+smiley_pog = ExtResource("5_mgx8f")
+smiley_win = ExtResource("6_h3trk")
+smiley_lose = ExtResource("7_ybahl")
 
 [node name="Field" parent="MainFrame/VSplitContainer" unique_id=2066860605 instance=ExtResource("1_rj5p5")]
 layout_mode = 2
@@ -57,3 +59,5 @@ metadata/_edit_use_anchors_ = true
 [connection signal="resized" from="MainFrame" to="." method="_on_main_frame_resized"]
 [connection signal="pressed" from="MainFrame/VSplitContainer/Control/Smiley" to="." method="_on_smiley_pressed"]
 [connection signal="finished" from="MainFrame/VSplitContainer/Field" to="." method="_on_field_finished"]
+[connection signal="pressed" from="MainFrame/VSplitContainer/Field" to="." method="_on_field_pressed"]
+[connection signal="released" from="MainFrame/VSplitContainer/Field" to="." method="_on_field_released"]

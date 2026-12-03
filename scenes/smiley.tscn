@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cpc02rn8fq7rk"]
+
+[ext_resource type="Script" uid="uid://dt8s3jse2btmh" path="res://scenes/smiley.gd" id="2_320g8"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_dxr5g"]
+action = &"restart"
+
+[sub_resource type="Shortcut" id="Shortcut_xadyu"]
+events = [SubResource("InputEventAction_dxr5g")]
+
+[node name="Smiley" type="TextureButton" unique_id=726383730]
+offset_right = 26.0
+offset_bottom = 26.0
+shortcut = SubResource("Shortcut_xadyu")
+shortcut_in_tooltip = false
+script = ExtResource("2_320g8")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

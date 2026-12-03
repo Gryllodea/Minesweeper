@@ -16,6 +16,8 @@ enum GameResult {
 	TIMEOUT,
 }
 
+signal pressed
+signal released
 signal finished(result: GameResult)
 
 func set_field_size(new_field_size: Vector2i) -> void:
@@ -147,3 +149,11 @@ func _on_timer_timeout() -> void:
 	
 	for pos in squares:
 		get_square(pos).reveal()
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton \
+		and event.get_button_index() == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			pressed.emit()
+		else:
+			released.emit()

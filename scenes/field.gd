@@ -122,6 +122,7 @@ func _on_square_revealed(pos: Vector2i) -> void:
 
 func win() -> void:
 	set_mouse_behavior_recursive(MouseBehaviorRecursive.MOUSE_BEHAVIOR_DISABLED)
+	get_tree().call_group(SQUARES, "flag")
 	finished.emit(GameResult.WIN)
 
 func lose() -> void:

@@ -58,16 +58,18 @@ func disable() -> void:
 	disabled = true
 
 func unflag() -> void:
-	is_flagged = false
-	set_texture_normal(image_plain)
-	set_texture_pressed(image_pressed)
-	unflagged.emit()
+	if not disabled and is_flagged:
+		is_flagged = false
+		set_texture_normal(image_plain)
+		set_texture_pressed(image_pressed)
+		unflagged.emit()
 
 func flag() -> void:
-	is_flagged = true
-	set_texture_normal(image_flag)
-	set_texture_pressed(image_flag_pressed)
-	flagged.emit()
+	if not disabled and not is_flagged:
+		is_flagged = true
+		set_texture_normal(image_flag)
+		set_texture_pressed(image_flag_pressed)
+		flagged.emit()
 
 func set_bomb(value: bool) -> void:
 	bomb = value

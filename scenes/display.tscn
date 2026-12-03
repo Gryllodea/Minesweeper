@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c0dcvmb1g5upb"]
+
+[ext_resource type="PackedScene" uid="uid://c5ljv6slc7q5a" path="res://scenes/display_digit.tscn" id="1_v8cgk"]
+[ext_resource type="Script" uid="uid://biy2b3xf0ympj" path="res://scenes/display.gd" id="1_wijb7"]
+
+[node name="Display" type="HBoxContainer" unique_id=1820790400 node_paths=PackedStringArray("digit1", "digit2", "digit3")]
+offset_right = 39.0
+offset_bottom = 23.0
+script = ExtResource("1_wijb7")
+digit1 = NodePath("DisplayDigit1")
+digit2 = NodePath("DisplayDigit2")
+digit3 = NodePath("DisplayDigit3")
+
+[node name="DisplayDigit1" parent="." unique_id=46041471 instance=ExtResource("1_v8cgk")]
+layout_mode = 2
+
+[node name="DisplayDigit2" parent="." unique_id=126987060 instance=ExtResource("1_v8cgk")]
+layout_mode = 2
+
+[node name="DisplayDigit3" parent="." unique_id=1548327119 instance=ExtResource("1_v8cgk")]
+layout_mode = 2

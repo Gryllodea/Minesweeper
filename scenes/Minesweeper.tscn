@@ -3,18 +3,22 @@
 [ext_resource type="Script" uid="uid://dksc42tc038d6" path="res://scenes/minesweeper.gd" id="1_121h5"]
 [ext_resource type="PackedScene" uid="uid://cyvkvo6gluata" path="res://scenes/field.tscn" id="1_rj5p5"]
 [ext_resource type="Texture2D" uid="uid://dhif7iu22k35y" path="res://assets/smile_button/smile_button_default.png" id="2_4pbhk"]
+[ext_resource type="PackedScene" uid="uid://c0dcvmb1g5upb" path="res://scenes/display.tscn" id="2_mgx8f"]
 [ext_resource type="PackedScene" uid="uid://cpc02rn8fq7rk" path="res://scenes/smiley.tscn" id="2_wnu0n"]
 [ext_resource type="Texture2D" uid="uid://dxoay3rnbn2v5" path="res://assets/smile_button/smile_button_pressed.png" id="4_sjwe0"]
 [ext_resource type="Texture2D" uid="uid://crc6kp4evso7m" path="res://assets/smile_button/smile_button_pog.png" id="5_mgx8f"]
 [ext_resource type="Texture2D" uid="uid://cyygvk2vr7x3k" path="res://assets/smile_button/smile_button_win.png" id="6_h3trk"]
 [ext_resource type="Texture2D" uid="uid://uwqby1jmymvy" path="res://assets/smile_button/smile_button_lose.png" id="7_ybahl"]
 
-[node name="Game" type="Node2D" unique_id=1805608487 node_paths=PackedStringArray("camera", "frame", "field", "smiley")]
+[node name="Game" type="Node2D" unique_id=1805608487 node_paths=PackedStringArray("camera", "frame", "field", "smiley", "bomb_display", "timer_display", "timer")]
 script = ExtResource("1_121h5")
 camera = NodePath("Camera2D")
 frame = NodePath("MainFrame")
 field = NodePath("MainFrame/VSplitContainer/Field")
 smiley = NodePath("MainFrame/VSplitContainer/Control/Smiley")
+bomb_display = NodePath("MainFrame/VSplitContainer/Control/BombDisplay")
+timer_display = NodePath("MainFrame/VSplitContainer/Control/TimerDisplay")
+timer = NodePath("GameTimer")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1158103122]
 anchor_mode = 0
@@ -32,6 +36,13 @@ dragger_visibility = 1
 [node name="Control" type="Control" parent="MainFrame/VSplitContainer" unique_id=1645897415]
 custom_minimum_size = Vector2(128, 32)
 layout_mode = 2
+
+[node name="BombDisplay" parent="MainFrame/VSplitContainer/Control" unique_id=1820790400 instance=ExtResource("2_mgx8f")]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 45.0
+offset_bottom = 27.0
 
 [node name="Smiley" parent="MainFrame/VSplitContainer/Control" unique_id=726383730 instance=ExtResource("2_wnu0n")]
 layout_mode = 1
@@ -52,12 +63,31 @@ smiley_pog = ExtResource("5_mgx8f")
 smiley_win = ExtResource("6_h3trk")
 smiley_lose = ExtResource("7_ybahl")
 
+[node name="TimerDisplay" parent="MainFrame/VSplitContainer/Control" unique_id=33165455 instance=ExtResource("2_mgx8f")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -39.0
+offset_top = -12.0
+offset_right = -6.0
+offset_bottom = 11.0
+grow_horizontal = 0
+grow_vertical = 2
+
 [node name="Field" parent="MainFrame/VSplitContainer" unique_id=2066860605 instance=ExtResource("1_rj5p5")]
 layout_mode = 2
 metadata/_edit_use_anchors_ = true
 
+[node name="GameTimer" type="Timer" parent="." unique_id=1738170687]
+
 [connection signal="resized" from="MainFrame" to="." method="_on_main_frame_resized"]
 [connection signal="pressed" from="MainFrame/VSplitContainer/Control/Smiley" to="." method="_on_smiley_pressed"]
 [connection signal="finished" from="MainFrame/VSplitContainer/Field" to="." method="_on_field_finished"]
+[connection signal="flagged" from="MainFrame/VSplitContainer/Field" to="." method="_on_field_flagged"]
 [connection signal="pressed" from="MainFrame/VSplitContainer/Field" to="." method="_on_field_pressed"]
 [connection signal="released" from="MainFrame/VSplitContainer/Field" to="." method="_on_field_released"]
+[connection signal="unflagged" from="MainFrame/VSplitContainer/Field" to="." method="_on_field_unflagged"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]

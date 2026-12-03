@@ -6,5 +6,6 @@
 [resource]
 GridContainer/constants/h_separation = 0
 GridContainer/constants/v_separation = 0
+HBoxContainer/constants/separation = 0
 PanelContainer/styles/panel = ExtResource("1_7egdk")
 VSplitContainer/styles/split_bar_background = ExtResource("2_p0u25")

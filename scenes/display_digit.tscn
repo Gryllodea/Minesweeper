@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c5ljv6slc7q5a"]
+
+[ext_resource type="Script" uid="uid://bynfcuxtromke" path="res://scenes/display_digit.gd" id="1_nkbiv"]
+[ext_resource type="Texture2D" uid="uid://cvq4xvusx4ju" path="res://assets/digits/digit_empty.png" id="2_w6lee"]
+[ext_resource type="Texture2D" uid="uid://hvy0oawuy8l0" path="res://assets/digits/digit_0.png" id="3_vk88o"]
+[ext_resource type="Texture2D" uid="uid://cfrd806geru5e" path="res://assets/digits/digit_1.png" id="4_ju5yw"]
+[ext_resource type="Texture2D" uid="uid://b867h7kafaq0w" path="res://assets/digits/digit_2.png" id="5_fmop1"]
+[ext_resource type="Texture2D" uid="uid://dgk66fctr1tti" path="res://assets/digits/digit_3.png" id="6_5wqi7"]
+[ext_resource type="Texture2D" uid="uid://c813vuof47c2t" path="res://assets/digits/digit_4.png" id="7_howf7"]
+[ext_resource type="Texture2D" uid="uid://bx3agrynehgg4" path="res://assets/digits/digit_5.png" id="8_hrvph"]
+[ext_resource type="Texture2D" uid="uid://doicfnbvkyxyq" path="res://assets/digits/digit_6.png" id="9_4je07"]
+[ext_resource type="Texture2D" uid="uid://bdsbxi3anftcc" path="res://assets/digits/digit_7.png" id="10_wvkrl"]
+[ext_resource type="Texture2D" uid="uid://boeqqyjjtnk33" path="res://assets/digits/digit_8.png" id="11_rr3e0"]
+[ext_resource type="Texture2D" uid="uid://dld0q0afpuga5" path="res://assets/digits/digit_9.png" id="12_xbro3"]
+[ext_resource type="Texture2D" uid="uid://d1xuc1jw0rbvw" path="res://assets/digits/digit_minus.png" id="13_butdu"]
+
+[node name="DisplayDigit" type="TextureRect" unique_id=46041471]
+offset_right = 13.0
+offset_bottom = 23.0
+script = ExtResource("1_nkbiv")
+digit_empty = ExtResource("2_w6lee")
+digit_0 = ExtResource("3_vk88o")
+digit_1 = ExtResource("4_ju5yw")
+digit_2 = ExtResource("5_fmop1")
+digit_3 = ExtResource("6_5wqi7")
+digit_4 = ExtResource("7_howf7")
+digit_5 = ExtResource("8_hrvph")
+digit_6 = ExtResource("9_4je07")
+digit_7 = ExtResource("10_wvkrl")
+digit_8 = ExtResource("11_rr3e0")
+digit_9 = ExtResource("12_xbro3")
+digit_minus = ExtResource("13_butdu")

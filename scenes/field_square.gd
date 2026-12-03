@@ -12,10 +12,12 @@ const SIZE: float = 16.0
 @export var image_clear: Dictionary[int, Texture2D]
 
 var pos: Vector2i = Vector2i(-1, -1)
-var flagged: bool = false
+var is_flagged: bool = false
 var bomb: bool = false
 var neighboring_bombs: int = 0
 
+signal flagged
+signal unflagged
 signal revealed(pos: Vector2i)
 
 func _ready() -> void:
@@ -32,7 +34,7 @@ func _input(event: InputEvent) -> void:
 				process_right_click()
 
 func process_left_click() -> void:
-	if flagged:
+	if is_flagged:
 		return
 	
 	if get_bomb():
@@ -40,7 +42,7 @@ func process_left_click() -> void:
 	reveal()
 
 func process_right_click() -> void:
-	if flagged:
+	if is_flagged:
 		unflag()
 	else:
 		flag()
@@ -56,14 +58,16 @@ func disable() -> void:
 	disabled = true
 
 func unflag() -> void:
-	flagged = false
+	is_flagged = false
 	set_texture_normal(image_plain)
 	set_texture_pressed(image_pressed)
+	unflagged.emit()
 
 func flag() -> void:
-	flagged = true
+	is_flagged = true
 	set_texture_normal(image_flag)
 	set_texture_pressed(image_flag_pressed)
+	flagged.emit()
 
 func set_bomb(value: bool) -> void:
 	bomb = value

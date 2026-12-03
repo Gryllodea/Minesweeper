@@ -18,6 +18,8 @@ enum GameResult {
 
 signal pressed
 signal released
+signal flagged
+signal unflagged
 signal finished(result: GameResult)
 
 func set_field_size(new_field_size: Vector2i) -> void:
@@ -45,6 +47,8 @@ func populate_field(new_field_size: Vector2i, n: int) -> void:
 				square.set_bomb(false)
 			total -= 1
 			square.revealed.connect(_on_square_revealed)
+			square.flagged.connect(flagged.emit)
+			square.unflagged.connect(unflagged.emit)
 			add_child(square)
 			square.add_to_group(SQUARES)
 	

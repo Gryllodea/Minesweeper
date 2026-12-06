@@ -15,6 +15,9 @@ config/description="Minesweeper Classic made with Godot"
 config/version="1.0.0"
 run/main_scene="uid://doq0v6emge4lm"
 config/features=PackedStringArray("4.7", "Mobile")
+boot_splash/bg_color=Color(0.14117648, 0.627451, 1, 1)
+boot_splash/image="uid://d3wcf3618ppj3"
+boot_splash/minimum_display_time=1000
 
 [display]
 
